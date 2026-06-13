@@ -1,0 +1,77 @@
+# Arquivos de referência e briefing (não fazem parte do site)
+01_contexto_e_problemas.md
+02_arquitetura_e_conteudo.md
+03_visual_e_tech.md
+04_dbd_apresentacao_behance.md
+
+# Screenshots de referência do Figma
+*_figma.png
+
+# Imagem original (duplicada — a usada está em assets/img/)
+banner-escolha_seu_lado2.png
+
+# Pasta do Claude Code
+.claude/
+
+# Arquivos do sistema
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Assets duplicados com extensão errada (versões antigas .png → .svg)
+assets/img/beh-footer.png
+assets/img/beh-logo.png
+assets/img/brand-chucky-lg.png
+assets/img/brand-chucky-sm.png
+assets/img/brand-gf-lg.png
+assets/img/brand-gf-sm.png
+assets/img/brand-jason-lg.png
+assets/img/brand-jason-sm.png
+assets/img/brand-re-lg.png
+assets/img/brand-re-sm.png
+assets/img/brand-st-lg.png
+assets/img/brand-st-sm.png
+assets/img/card-skull-chucky.png
+assets/img/card-skull-gf.png
+assets/img/card-skull-jason.png
+assets/img/card-skull-re.png
+assets/img/card-skull-st.png
+assets/img/card-text-chucky.png
+assets/img/card-text-gf.png
+assets/img/card-text-jason.png
+assets/img/card-text-re.png
+assets/img/card-text-st.png
+assets/img/footer-egs.png
+assets/img/footer-get.png
+assets/img/footer-ps.png
+assets/img/footer-steam.png
+assets/img/footer-switch.png
+assets/img/footer-xbox.png
+assets/img/icon-arrow-ext.png
+assets/img/icon-globe.png
+assets/img/icon-search.png
+assets/img/logo-skull.png
+assets/img/logo-text.png
+assets/img/nav-logo-skull.png
+assets/img/nav-logo-text.png
+assets/img/platform-egs.png
+assets/img/platform-get.png
+assets/img/platform-ps.png
+assets/img/platform-steam.png
+assets/img/platform-switch.png
+assets/img/platform-xbox.png
+assets/img/social-fb-bg.png
+assets/img/social-fb-icon.png
+assets/img/social-ig-bg.png
+assets/img/social-ig-icon.png
+assets/img/social-twitch-bg.png
+assets/img/social-twitch-icon.png
+assets/img/social-x-bg.png
+assets/img/social-x-icon.png
+assets/img/social-yt-bg.png
+assets/img/social-yt-icon.png
+assets/img/symbol-dbd.png
+assets/img/wm-by.png
+assets/img/wm-day.png
+assets/img/wm-dead.png
+assets/img/wm-skull.png

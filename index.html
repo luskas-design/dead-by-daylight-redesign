@@ -1,0 +1,1819 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dead by Daylight — Site Oficial</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --void:    #141414;
+      --charcoal:#1a1a1a;
+      --ash:     #2c2c2c;
+      --blood:   #c0392b;
+      --bone:    #e8e8e8;
+      --fog:     #888780;
+      --gray600: #403e3e;
+      --gray500: #666262;
+    }
+
+    html, body {
+      background: var(--void);
+      overflow-x: hidden;
+    }
+
+    body {
+      color: var(--bone);
+      font-family: 'Inter', sans-serif;
+      width: 100%;
+    }
+
+    img { display: block; }
+
+    /* ── NAVBAR ─────────────────────────────── */
+    .navbar {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--void);
+      border-bottom: 1px solid #1a1818;
+      height: 86px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 112px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 12px;
+      position: relative;
+    }
+    /* red underline accent at left:157 top:83 from navbar */
+    .nav-logo::after {
+      content: '';
+      position: absolute;
+      bottom: -20px; left: 45px;
+      width: 188px; height: 2px;
+      background: var(--blood);
+    }
+    .logo-beh { width: 32px; height: 36px; object-fit: contain; }
+    .logo-vsep { width: 1px; height: 40px; background: var(--ash); }
+    .logo-dbd  { position: relative; width: 176px; height: 46px; }
+    .logo-dbd img.hash { position: absolute; right: 0; top: 0;    width: 60.74px;  height: 46.4px;  object-fit: contain; }
+    .logo-dbd img.text { position: absolute; left: 0; top: 1.43px; width: 119.67px; height: 39.73px; object-fit: contain; }
+
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a {
+      font-family: 'Inter', sans-serif; font-weight: 600; font-size: 14px; line-height: 1.4;
+      color: var(--bone); text-decoration: none; white-space: nowrap;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-link-arr { display: flex; align-items: center; }
+    .nav-link-arr img { width: 12px; height: 7px; transform: rotate(180deg); margin-left: 4px; }
+
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .nav-icons   { display: flex; align-items: center; gap: 8px; }
+    .icon-btn {
+      background: var(--ash); border-radius: 999px; padding: 12px;
+      border: none; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    }
+    .icon-btn img { width: 20px; height: 20px; }
+    .icon-vsep   { width: 1px; height: 32px; background: var(--ash); }
+    .globe-icon  { width: 24px; height: 24px; object-fit: contain; }
+
+    /* ── BUTTONS ────────────────────────────── */
+    .btn-blood, .btn-blood-sm, .btn-nav, .btn-outline {
+      transition: filter 0.18s ease, background 0.18s ease, transform 0.12s ease;
+    }
+    .btn-blood:hover, .btn-blood-sm:hover, .btn-nav:hover { filter: brightness(1.18); }
+    .btn-outline:hover { background: rgba(232,232,232,0.1); }
+    .btn-blood:active, .btn-blood-sm:active { transform: scale(0.97); }
+    .btn-blood {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 16px 24px;
+      border: 1px solid var(--blood);
+      background: linear-gradient(124deg, rgba(237,181,176,0) 50%, rgba(237,181,176,.17) 136%),
+                  linear-gradient(90deg, #c0392b, #c0392b);
+      text-decoration: none; cursor: pointer;
+    }
+    .btn-blood .bicon { width: 24px; height: 18.28px; object-fit: contain; }
+    .btn-blood .btext {
+      font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 16px; line-height: 1.2;
+      color: #fff; white-space: nowrap;
+    }
+    .btn-blood-sm {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      height: 40px; padding: 10px 20px;
+      border: 1px solid var(--blood); background: var(--blood);
+      cursor: pointer; text-decoration: none;
+    }
+    .btn-blood-sm .bicon { width: 16px; height: 12.19px; object-fit: contain; }
+    .btn-blood-sm .btext {
+      font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 14px; line-height: 1.3;
+      color: var(--bone); white-space: nowrap;
+    }
+    .btn-nav {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      padding: 10px 20px;
+      border: 1px solid var(--blood);
+      background: linear-gradient(120deg, rgba(237,181,176,0) 50%, rgba(237,181,176,.17) 136%),
+                  linear-gradient(90deg, #c0392b, #c0392b);
+      text-decoration: none; cursor: pointer;
+    }
+    .btn-nav span {
+      font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 14px; line-height: 1.3;
+      color: #fff; white-space: nowrap;
+    }
+    .btn-outline {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 16px 24px;
+      border: 1px solid var(--bone);
+      background: transparent; text-decoration: none; cursor: pointer;
+    }
+    .btn-outline span,
+    .btn-outline .btext {
+      font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 16px; line-height: 1.2;
+      color: var(--bone); white-space: nowrap;
+    }
+    .btn-outline .bicon { width: 24px; height: 18.28px; object-fit: contain; }
+
+    /* eyebrow label */
+    .eyebrow { display: flex; align-items: center; gap: 6px; }
+    .eyebrow img { width: 20px; height: 15.23px; object-fit: contain; }
+    .eyebrow-text {
+      font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 12px; line-height: 1.4;
+      letter-spacing: 1.2px; white-space: nowrap;
+    }
+    .eyebrow-text.blood { color: var(--blood); }
+    .eyebrow-text.bone  { color: var(--bone); }
+    .eyebrow-text.gray  { color: #c1bcbc; }
+
+    /* ── HERO ────────────────────────────────── */
+    .hero {
+      position: relative; height: 724px; overflow: hidden; background: var(--void);
+    }
+    .hero-bg {
+      position: absolute; top: -12px; left: 50%;
+      transform: translateX(-50%);
+      width: max(100%, 1440px); height: 810px; object-fit: cover;
+      display: block;
+    }
+    .hero-ov1 {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom,
+        rgba(20,20,20,.97) 0%, rgba(20,20,20,.7) 13.5%, rgba(13,13,13,0) 56.4%);
+    }
+    .hero-ov2 {
+      position: absolute; inset: 0;
+      background: linear-gradient(to left, rgba(0,0,0,.1), rgba(0,0,0,.4));
+    }
+    .hero-content {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%) translate(.5px, -.33px);
+      display: flex; flex-direction: column; align-items: center; gap: 40px;
+      width: 685px;
+    }
+    .hero-text { display: flex; flex-direction: column; align-items: center; gap: 24px; }
+    .hero-hgroup { display: flex; flex-direction: column; gap: 16px; align-items: center; text-align: center; }
+    .hero-hinner { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+    .hero-eyebrow {
+      font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 12px; line-height: 1.4;
+      letter-spacing: 1.2px; color: var(--blood);
+    }
+    .hero-h1 {
+      font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 72px;
+      line-height: 1.05; letter-spacing: -1.44px; color: var(--bone); text-align: center;
+    }
+    .hero-sub {
+      font-family: 'Inter', sans-serif; font-weight: 400; font-size: 18px; line-height: 1.5;
+      color: var(--bone); text-align: center;
+    }
+    .hero-ctas { display: flex; gap: 16px; align-items: center; }
+    .hero-platforms {
+      display: flex; flex-wrap: wrap; gap: 12px 27px;
+      align-items: center; justify-content: center;
+      width: 351.6px;
+    }
+
+    /* ── NOTICIAS ────────────────────────────── */
+    .s-noticias {
+      background: var(--void);
+      padding: 80px 112px 108px;
+    }
+    .s-header {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      margin-bottom: 32px;
+    }
+    .s-title-block { display: flex; flex-direction: column; gap: 8px; }
+    .s-h2 {
+      font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 48px;
+      line-height: 1.15; color: var(--bone);
+    }
+    .link-btn { display: flex; align-items: center; gap: 6px; padding: 6px 0; text-decoration: none; }
+    .link-btn span {
+      font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 14px; line-height: 1.3;
+      color: var(--blood); white-space: nowrap;
+    }
+    .link-btn img { width: 20px; height: 20px; }
+    .news-grid { display: flex; gap: 23px; align-items: stretch; }
+    .news-card {
+      flex: 1; background: var(--charcoal);
+      border: 1px solid var(--ash);
+      display: flex; flex-direction: column;
+    }
+    .news-card img.thumb { width: 100%; height: 218px; object-fit: cover; }
+    .news-body {
+      padding: 24px 32px 32px;
+      display: flex; flex-direction: column; gap: 16px; flex: 1;
+    }
+    .news-meta { display: flex; align-items: center; gap: 8px; }
+    .news-cat {
+      font-family: 'Inter', sans-serif; font-weight: 600; font-size: 12px; line-height: 1.4;
+      color: var(--blood);
+    }
+    .news-sep { width: .5px; height: 16px; background: var(--gray600); }
+    .news-date {
+      font-family: 'Inter', sans-serif; font-weight: 400; font-size: 12px;
+      line-height: 1.4; color: var(--fog); white-space: nowrap;
+    }
+    .news-title {
+      font-family: 'Oswald', sans-serif; font-weight: 600; font-size: 24px;
+      line-height: 1.3; color: var(--bone);
+    }
+    .news-desc {
+      font-family: 'Inter', sans-serif; font-weight: 400; font-size: 14px;
+      line-height: 1.4; color: var(--fog);
+    }
+
+    /* ── FRANQUIAS ───────────────────────────── */
+    .s-franquias {
+      position: relative; height: 1000px;
+      background: var(--void); overflow: hidden;
+    }
+    .franq-bg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; object-position: 41% center;
+      opacity: 1;
+      transition: opacity 0.7s ease;
+    }
+    .franq-bg.franq-bg--hidden { opacity: 0; }
+    .franq-ov-l, .franq-ov-t, .franq-ov-b { position: absolute; inset: 0; }
+    .franq-ov-l { background: linear-gradient(to right, #141414, rgba(20,20,20,.7) 33.6%, rgba(20,20,20,0) 64.5%); }
+    .franq-ov-t { background: linear-gradient(to bottom, #141414, rgba(20,20,20,.7) 28.3%, rgba(13,13,13,0) 70.8%); }
+    .franq-ov-b { background: linear-gradient(to top, #141414 .4%, rgba(13,13,13,0) 25.3%); }
+    .franq-eyebrow { position: absolute; top: 81px; left: 112px; }
+    .franq-layout {
+      position: absolute; top: 114px; left: 112px;
+      width: min(1216px, calc(100% - 224px));
+      display: flex; gap: 220px; align-items: flex-end;
+    }
+    .franq-cards { flex-shrink: 0; display: flex; flex-direction: column; }
+
+    /* active card */
+    .dlc-a {
+      width: 380px; height: 180px; overflow: hidden;
+      position: relative; background: var(--void);
+    }
+    .dlc-a .bg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover;
+    }
+    .dlc-a .grad {
+      position: absolute; inset: 0;
+      background: linear-gradient(-90deg, rgba(192,57,43,0) 17.6%, rgb(125,37,28) 125.8%);
+    }
+    .dlc-a .bar {
+      position: absolute; left: 0; top: 0;
+      width: 9.74px; height: 100%; background: var(--blood);
+    }
+    .dlc-a .logos {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex; align-items: center; gap: 10.16px;
+    }
+
+    /* dim card */
+    .dlc-d {
+      width: 312px; height: 148px; overflow: hidden;
+      position: relative; background: var(--void);
+    }
+    .dlc-d .bg {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%; object-fit: cover; opacity: .6;
+    }
+    .dlc-d .ov {
+      position: absolute; inset: 0;
+      background: var(--charcoal); mix-blend-mode: multiply; opacity: .35;
+    }
+    .dlc-d .logos {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex; align-items: center; gap: 8px;
+    }
+
+    /* mini dbd logo (hash+text stacked in container) */
+    .mini-dbd { position: relative; overflow: hidden; flex-shrink: 0; }
+    .mini-dbd .h { position: absolute; right: 0; top: 0; object-fit: contain; }
+    .mini-dbd .t { position: absolute; left: 0;  top: 0; object-fit: contain; }
+
+    /* ── FRANQUIAS CAROUSEL TRANSITIONS ────────── */
+    .dlc-a, .dlc-d {
+      transition: width  0.6s cubic-bezier(0.4,0,0.2,1),
+                  height 0.6s cubic-bezier(0.4,0,0.2,1);
+    }
+    .dlc-a .bg, .dlc-d .bg { transition: opacity 0.5s ease; }
+    .dlc-a .grad, .dlc-d .grad { transition: opacity 0.5s ease; }
+    .dlc-a .ov,   .dlc-d .ov   { transition: opacity 0.5s ease; }
+    .dlc-a .bar,  .dlc-d .bar  { transition: opacity 0.3s ease; }
+    /* Dim state — hide active-only layers */
+    .dlc-d .grad { opacity: 0; }
+    .dlc-d .bar  { opacity: 0; }
+    /* Active state — hide dim-only layers */
+    .dlc-a .ov   { opacity: 0; }
+    /* Right-column fade during switch */
+    .franq-right { transition: opacity 0.3s ease; }
+    .franq-right.fading { opacity: 0; }
+
+    /* right column */
+    .franq-right {
+      flex: 1; display: flex; flex-direction: column; gap: 32px; align-items: flex-end;
+    }
+    .franq-info { display: flex; flex-direction: column; gap: 24px; align-items: flex-end; }
+    .franq-logos { display: flex; align-items: center; gap: 24px; }
+    .franq-dbd { position: relative; overflow: hidden; flex-shrink: 0; width: 338px; height: 88.34px; }
+    .franq-dbd .h { position: absolute; right: 0; top: 0;     width: 116.65px; height: 89.11px; object-fit: contain; }
+    .franq-dbd .t { position: absolute; left: 0; top: 5.29px; width: 229.83px; height: 76.29px; object-fit: contain; }
+    .franq-vsep { width: 2px; height: 108px; background: var(--bone); flex-shrink: 0; }
+    .franq-brand { flex-shrink: 0; object-fit: contain; }
+    .franq-title { text-align: right; line-height: 1.15; }
+    .franq-title .main {
+      display: block; font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 40px;
+      letter-spacing: -.4px; color: var(--bone); text-transform: uppercase;
+    }
+    .franq-title .sub {
+      display: block; font-family: 'Oswald', sans-serif; font-weight: 400; font-size: 32px;
+      letter-spacing: -.32px; color: var(--bone); text-transform: uppercase;
+    }
+
+    /* ── LADO ────────────────────────────────── */
+    .s-lado {
+      position: relative; height: 1228px;
+      background: var(--void); overflow: hidden;
+    }
+    .lado-bg {
+      position: absolute; top: 0;
+      left: 50%; transform: translateX(-50%);
+      width: max(100%, 1471px); height: 1254px; object-fit: cover;
+      object-position: center center;
+    }
+    .lado-ov-top {
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom,
+        #141414 1.2%, rgba(20,20,20,.7) 31.6%, rgba(13,13,13,0) 51.8%);
+    }
+    .lado-ov-bot {
+      position: absolute; top: 228px; left: 0; right: 0; height: 1000px;
+      background: linear-gradient(to top,
+        #141414, rgba(20,20,20,.7) 14.1%, rgba(13,13,13,0) 35.3%);
+    }
+    .lado-symbol {
+      position: absolute;
+      top: calc(50% + 150.5px); left: calc(50% + 13.5px);
+      transform: translate(-50%, -50%);
+      width: 553px; height: 421px; object-fit: contain;
+      mix-blend-mode: color-dodge;
+    }
+    .lado-top {
+      position: absolute; top: 80px;
+      left: 50%; transform: translateX(calc(-50% + .5px));
+      width: 709px;
+      display: flex; flex-direction: column; gap: 16px; align-items: center;
+    }
+    .lado-eyebrow { display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; }
+    .lado-h2 {
+      font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 60px;
+      line-height: 1.1; text-align: center; color: var(--bone); width: 100%;
+    }
+    .lado-h2 .red { color: var(--blood); }
+    .lado-sub {
+      font-family: 'Inter', sans-serif; font-weight: 400; font-size: 18px; line-height: 1.5;
+      color: var(--bone); text-align: center;
+    }
+    .lado-sub strong { font-weight: 600; }
+    .lado-strikethrough {
+      position: absolute; left: calc(50% + 42px); top: 251px;
+      width: 164.41px; height: 103.37px;
+      display: flex; align-items: center; justify-content: center;
+      pointer-events: none;
+    }
+    .lado-strikethrough img {
+      transform: rotate(-10.64deg);
+      width: 152.92px; height: 76.46px; object-fit: contain;
+    }
+    .lado-bottom {
+      position: absolute; top: 1004.5px;
+      left: 50%; transform: translateX(-50%);
+      width: 648px;
+      display: flex; flex-direction: column; gap: 24px; align-items: center;
+    }
+    .lado-choose {
+      font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 48px;
+      line-height: 1.15; color: var(--bone); text-align: center;
+    }
+    .lado-ctas { display: flex; gap: 24px; align-items: center; }
+
+    /* ── NEWSLETTER ──────────────────────────── */
+    .s-newsletter {
+      background: var(--void); height: 800px;
+      position: relative; overflow: hidden;
+    }
+    .news-inner {
+      position: absolute; top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(100%, 1216px); height: 724px; overflow: hidden;
+    }
+    .news-bg {
+      position: absolute;
+      top: calc(50% - 9.5px); left: calc(50% + 14px);
+      transform: translate(-50%, -50%);
+      width: max(100%, 1364px); height: 767px; object-fit: cover;
+    }
+    .news-grunge {
+      position: absolute; top: -360px; left: -112px;
+      width: 1439px; height: 1918px; object-fit: cover;
+      mix-blend-mode: plus-lighter; opacity: .25;
+    }
+    .news-ov {
+      position: absolute; inset: 0;
+      background: linear-gradient(51deg,
+        rgba(20,20,20,.5) 6.6%, rgba(20,20,20,.35) 40.8%, rgba(13,13,13,0) 59.5%);
+    }
+    .news-content {
+      position: absolute;
+      top: calc(50% + 130.5px); left: 72px;
+      transform: translateY(-50%);
+      width: 621px;
+      display: flex; flex-direction: column; gap: 24px;
+    }
+    .news-tblock { display: flex; flex-direction: column; gap: 16px; }
+    .news-hwrap  { display: flex; flex-direction: column; gap: 12px; }
+    .news-h2 {
+      font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 48px;
+      line-height: 1.15; color: var(--bone);
+    }
+    .news-sub-p {
+      font-family: 'Inter', sans-serif; font-weight: 400; font-size: 18px;
+      line-height: 1.5; color: var(--bone);
+    }
+    .news-form { display: flex; align-items: flex-end; gap: 8px; }
+    .news-input-wrap { display: flex; flex-direction: column; gap: 4px; width: 240px; }
+    .news-label {
+      font-family: 'Inter', sans-serif; font-weight: 500; font-size: 14px;
+      line-height: 1.4; color: var(--bone);
+    }
+    .news-input {
+      background: var(--bone); border: 1px solid var(--ash);
+      padding: 10px 12px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      font-family: 'Inter', sans-serif; font-weight: 400; font-size: 14px; line-height: 1.4;
+      color: var(--gray500); outline: none; width: 100%;
+    }
+    .news-input::placeholder { color: var(--gray500); }
+    .news-input:focus { border-color: var(--blood); box-shadow: 0 0 0 2px rgba(192,57,43,0.2); outline: none; }
+
+    /* ── FOOTER ──────────────────────────────── */
+    .s-footer {
+      background: var(--void); padding-top: 66.5px; overflow: hidden;
+    }
+    .footer-wrap {
+      display: flex; flex-direction: column; gap: 48px; align-items: center;
+    }
+    .footer-top-block {
+      display: flex; flex-direction: column; gap: 48px; align-items: center;
+      width: 100%;
+    }
+    .footer-buy { display: flex; flex-direction: column; gap: 24px; align-items: center; width: 100%; }
+    .footer-h { font-family: 'Oswald', sans-serif; font-weight: 700; font-size: 28px; line-height: 1.2; color: var(--bone); text-align: center; }
+    .footer-platforms { display: flex; gap: 32px; align-items: center; justify-content: center; }
+    .footer-sep { width: 100%; height: 1px; background: var(--ash); }
+    .footer-sep2 { width: 100%; height: 1px; background: var(--ash); }
+    .footer-community { display: flex; flex-direction: column; gap: 12px; align-items: center; width: 800px; }
+    .social-row { display: flex; gap: 12px; align-items: center; }
+    .social-btn {
+      position: relative;
+      width: 48px; height: 48px;
+      transition: transform 0.18s ease;
+      display: flex; align-items: center; justify-content: center;
+      text-decoration: none; flex-shrink: 0;
+    }
+    .social-btn:hover { transform: scale(1.1); }
+    .social-btn .s-circle {
+      position: absolute; left: 6.55px; top: 6.55px;
+      width: 34.91px; height: 34.91px; object-fit: contain;
+    }
+    .social-btn .s-icon {
+      position: relative; z-index: 1;
+      width: 15.27px; height: 15.27px; object-fit: contain;
+    }
+    .esrb { width: 126px; height: 60px; object-fit: contain; }
+    .footer-legal-block {
+      display: flex; flex-direction: column; gap: 24px; align-items: center;
+      width: 100%;
+    }
+    .footer-links-row { display: flex; gap: 32px; align-items: center; width: 100%; }
+    .footer-links { display: flex; gap: 24px; align-items: center; flex: 1; }
+    .footer-links a {
+      font-family: 'Inter', sans-serif; font-weight: 600; font-size: 12px; line-height: 1.4;
+      color: var(--bone); text-decoration: none; white-space: nowrap;
+      display: flex; align-items: center; gap: 6px;
+    }
+    .footer-links .ext { width: 9.42px; height: 12.06px; object-fit: contain; }
+    .footer-beh { width: 37.70px; height: 31.51px; object-fit: contain; flex-shrink: 0; }
+    .footer-copy {
+      font-family: 'Inter', sans-serif; font-weight: 400; font-size: 10px; line-height: 1.4;
+      color: var(--bone); text-align: center;
+    }
+    .footer-bottom {
+      display: flex; flex-direction: column; gap: 64px; align-items: center;
+      width: 100%;
+    }
+    /* Wordmark — full-bleed, escala proporcional ao viewport */
+    .wordmark {
+      position: relative; width: 100%;
+      height: calc(100vw * 0.08568); overflow: hidden;
+    }
+    .wordmark img { position: absolute; object-fit: contain; }
+    .wm-skull {
+      left: 0; top: 0;
+      width:  calc(100vw * 0.11220);
+      height: calc(100vw * 0.08568);
+    }
+    .wm-dead {
+      left:   calc(100vw * 0.12460);
+      top:    calc(100vw * 0.02228);
+      width:  calc(100vw * 0.24628);
+      height: calc(100vw * 0.06700);
+    }
+    .wm-by {
+      left:   calc(100vw * 0.39572);
+      top:    calc(100vw * 0.02228);
+      width:  calc(100vw * 0.11529);
+      height: calc(100vw * 0.06700);
+    }
+    .wm-day {
+      left:   calc(100vw * 0.53594);
+      top:    calc(100vw * 0.01748);
+      width:  calc(100vw * 0.46418);
+      height: calc(100vw * 0.06959);
+    }
+
+    /* ── ELEMENTOS SOMENTE MOBILE (ocultos no desktop) ─ */
+    .nav-hamburger {
+      display: none; background: none; border: none; cursor: pointer;
+      width: 32px; height: 32px; padding: 0;
+      align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .nav-hamburger img { width: 100%; height: 100%; object-fit: contain; }
+    .link-btn-m        { display: none; }
+    .hero-bg-mobile    { display: none; }
+    .hero-platforms-mobile { display: none; }
+    .franq-mobile      { display: none; }
+    .lado-bg-mobile    { display: none; }
+
+    /* ── RESPONSIVO ─────────────────────────── */
+
+    /* Telas menores que 1440px — ajuste de padding */
+    @media (max-width: 1280px) {
+      .navbar { padding: 0 48px; }
+      .s-noticias { padding: 80px 48px 108px; }
+      .s-footer { padding-top: 48px; }
+      .footer-top-block, .footer-sep, .footer-sep2 { width: 100%; max-width: 100%; }
+      .franq-eyebrow { left: 48px; }
+      .franq-layout  { left: 48px; width: min(1216px, calc(100% - 96px)); }
+      .footer-legal-block { width: 100%; max-width: 100%; }
+      .footer-links-row { padding: 0 48px; }
+      .news-content { left: 48px; }
+    }
+
+    /* Tablet — 768px a 1024px */
+    @media (max-width: 1024px) {
+      .navbar { padding: 0 32px; height: auto; min-height: 86px; flex-wrap: wrap; gap: 8px; padding-top: 16px; padding-bottom: 16px; }
+      .nav-links { gap: 16px; order: 3; width: 100%; justify-content: center; }
+      .nav-links a { font-size: 12px; }
+      .nav-actions { order: 2; }
+
+      .hero-content { width: 90%; max-width: 685px; }
+      .hero-h1 { font-size: 48px; }
+
+      .s-noticias { padding: 60px 32px 80px; }
+      .news-grid { flex-direction: column; gap: 24px; }
+      .news-card { width: 100%; }
+
+      .s-franquias { height: auto; min-height: 600px; }
+      .franq-layout { flex-direction: column; gap: 40px; top: 80px; left: 32px; right: 32px; width: calc(100% - 64px); }
+      .franq-eyebrow { left: 32px; }
+      .franq-right { align-items: flex-start; }
+      .franq-title { text-align: left; }
+
+      .s-lado { height: auto; min-height: 900px; }
+      .lado-top { width: 90%; }
+      .lado-h2 { font-size: 40px; }
+      .lado-bottom { width: 90%; }
+      .lado-ctas { flex-wrap: wrap; justify-content: center; }
+
+      .s-newsletter { height: auto; min-height: 600px; padding: 60px 0; }
+      .news-inner { position: relative; top: auto; left: auto; transform: none; width: 100%; max-width: 1216px; margin: 0 auto; height: auto; min-height: 400px; padding: 40px; }
+      .news-content { position: relative; top: auto; left: auto; transform: none; width: 100%; max-width: 621px; }
+      .news-bg { width: 120%; left: -10%; top: 0; transform: none; }
+
+      .footer-community { width: 100%; }
+      .footer-links-row { flex-direction: column; align-items: flex-start; gap: 16px; padding: 0 32px; }
+      .footer-links { flex-wrap: wrap; gap: 16px; }
+      .footer-copy { text-align: left; }
+    }
+
+    /* Mobile — abaixo de 768px */
+    @media (max-width: 767px) {
+
+      /* ── NAVBAR ── */
+      .navbar { height: 72px; padding: 0 24px; min-height: unset; flex-wrap: nowrap; padding-top: 0; padding-bottom: 0; }
+      .nav-links   { display: none; }
+      .nav-actions { display: none; }
+      .nav-hamburger { display: flex; }
+      .nav-logo::after { display: none; }
+      .logo-beh { width: 20.88px; height: 23.48px; }
+      .logo-vsep { height: 26.09px; }
+      .logo-dbd  { width: 114.82px; height: 30px; }
+      .logo-dbd img.hash { width: 39.60px; height: 30.24px; }
+      .logo-dbd img.text { width: 78.06px; height: 25.92px; }
+
+      /* ── HERO ── */
+      .hero { height: 688px; }
+      .hero-bg { display: none; }
+      .hero-bg-mobile {
+        display: block;
+        position: absolute;
+        left: calc(50% + 1px); top: calc(50% + 18px);
+        transform: translate(-50%, -50%);
+        width: 1287px; height: 724px; object-fit: cover;
+      }
+      .hero-content {
+        width: 325px;
+        transform: translate(-50%, calc(-50% - 20.79px));
+        gap: 32px;
+      }
+      .hero-h1  { font-size: 30px; font-weight: 600; line-height: 1.25; letter-spacing: 0; }
+      .hero-sub { font-size: 14px; }
+      .hero-ctas { flex-direction: column; align-items: center; gap: 16px; }
+      .hero-ctas .btn-blood { width: 205px; }
+      .hero-platforms { display: none; }
+      .hero-platforms-mobile {
+        display: flex; flex-wrap: wrap;
+        gap: 10px 20px;
+        align-items: center; justify-content: center;
+        width: 239px;
+      }
+
+      /* ── NOTICIAS ── */
+      .s-noticias {
+        padding: 64px 24px 80px;
+        display: flex; flex-direction: column; align-items: center;
+      }
+      .s-header { flex-direction: column; align-items: center; gap: 8px; margin-bottom: 48px; width: 100%; }
+      .s-title-block { align-items: center; }
+      .s-title-block .eyebrow { justify-content: center; }
+      .s-h2 { font-size: 48px; text-align: center; }
+      .s-header .link-btn { display: none; }
+      .link-btn-m {
+        display: flex; align-items: center; gap: 6px;
+        padding: 6px 0; text-decoration: none; margin-top: 40px;
+      }
+      .link-btn-m span {
+        font-family: 'Oswald', sans-serif; font-weight: 500; font-size: 14px;
+        line-height: 1.3; color: var(--blood); white-space: nowrap;
+      }
+      .link-btn-m img { width: 20px; height: 20px; }
+      .news-grid { flex-direction: column; gap: 23px; width: 100%; }
+      .news-card { width: 100%; flex: none; }
+
+      /* ── FRANQUIAS ── */
+      .s-franquias { height: 984px; }
+      .franq-bg { object-position: 50% center !important; }
+      .franq-eyebrow { display: none; }
+      .franq-layout  { display: none; }
+      .franq-mobile  { display: block; }
+
+      .franq-m-eyebrow {
+        position: absolute; top: 40px; left: 50%;
+        transform: translateX(-50%); white-space: nowrap; z-index: 2;
+      }
+      .franq-m-info {
+        position: absolute; left: 24px; top: 537px;
+        width: 327px; z-index: 2;
+        display: flex; flex-direction: column; gap: 24px; align-items: center;
+      }
+      .franq-m-logos { display: flex; align-items: center; gap: 16px; }
+      .franq-m-dbd {
+        position: relative; width: 179px; height: 47px; flex-shrink: 0; overflow: hidden;
+      }
+      .franq-m-dbd .h {
+        position: absolute; right: 0; top: 0;
+        width: 61.34px; height: 46.82px; object-fit: contain;
+      }
+      .franq-m-dbd .t {
+        position: absolute; left: 0; top: 3.36px;
+        width: 120.78px; height: 40.11px; object-fit: contain;
+      }
+      .franq-m-vsep  { width: 1.05px; height: 76.72px; background: var(--bone); flex-shrink: 0; }
+      .franq-m-brand { width: 121px; height: 63px; object-fit: contain; flex-shrink: 0; }
+      .franq-m-title { text-align: center; line-height: 1.15; }
+      .franq-m-title .main {
+        display: block; font-family: 'Oswald', sans-serif; font-weight: 700;
+        font-size: 24px; color: var(--bone); text-transform: uppercase;
+      }
+      .franq-m-title .sub {
+        display: block; font-family: 'Oswald', sans-serif; font-weight: 400;
+        font-size: 16px; color: var(--bone); text-transform: uppercase;
+      }
+
+      .franq-m-cards {
+        position: absolute; left: 24px; top: 795px;
+        display: flex; gap: 8px; z-index: 2;
+      }
+      /* Mobile active card (263×124.58) */
+      .dlc-ma {
+        width: 263px; height: 124.58px; overflow: hidden;
+        position: relative; background: var(--void); flex-shrink: 0;
+      }
+      .dlc-ma .bg {
+        position: absolute; top: -18.54px; left: -29.49px;
+        width: 295.23px; height: 175.99px; object-fit: cover;
+      }
+      .dlc-ma .grad {
+        position: absolute; inset: 0;
+        background: linear-gradient(-90deg, rgba(192,57,43,0) 17.6%, rgb(125,37,28) 125.8%);
+      }
+      .dlc-ma .bar {
+        position: absolute; left: 0; top: 0; width: 7.76px; height: 100%; background: var(--blood);
+      }
+      .dlc-ma .logos {
+        position: absolute; top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex; align-items: center; gap: 7.03px;
+      }
+      /* Mobile dim card (215.94×102.43) */
+      .dlc-md {
+        width: 215.94px; height: 102.43px; overflow: hidden;
+        position: relative; background: var(--void); flex-shrink: 0;
+      }
+      .dlc-md .bg {
+        position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: .6;
+      }
+      .dlc-md .ov {
+        position: absolute; inset: 0; background: var(--charcoal); mix-blend-mode: multiply; opacity: .35;
+      }
+      .dlc-md .logos {
+        position: absolute; top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex; align-items: center;
+      }
+
+      /* ── SOBRE (s-lado) ── */
+      .s-lado { height: 872px; }
+      .lado-bg     { display: none; }
+      .lado-symbol { display: none; }
+      .lado-strikethrough { display: none; }
+      .lado-bg-mobile {
+        display: block; position: absolute;
+        left: -267px; top: 0; width: 910px; height: 777px;
+        object-fit: cover; z-index: 0;
+      }
+      .lado-ov-top {
+        background: linear-gradient(to bottom,
+          #141414 0%, rgba(20,20,20,.7) 18%, rgba(13,13,13,0) 48%);
+        z-index: 1;
+      }
+      .lado-ov-bot {
+        top: 0; height: 100%;
+        background: linear-gradient(to top,
+          #141414 0%, rgba(20,20,20,.7) 18%, rgba(13,13,13,0) 48%);
+        z-index: 1;
+      }
+      .lado-top {
+        top: 40px; left: 24px; transform: none;
+        width: 327px; align-items: flex-start; z-index: 2;
+      }
+      .lado-eyebrow { justify-content: flex-start; }
+      .lado-h2  { font-size: 32px; text-align: left; width: 100%; }
+      .lado-sub { font-size: 14px; text-align: left; }
+      .lado-bottom {
+        top: 652px; left: 0; transform: none;
+        width: 100%; gap: 16px; z-index: 2;
+      }
+      .lado-choose { font-size: 32px; }
+      .lado-ctas { flex-direction: column; align-items: center; gap: 16px; }
+      .lado-ctas .btn-blood { width: 278px; justify-content: center; }
+
+      /* ── NEWSLETTER ── */
+      .s-newsletter { height: 800px; }
+      .news-inner {
+        position: absolute; top: 38px; left: 24px;
+        width: calc(100% - 48px); height: 724px;
+        transform: none;
+      }
+      .news-bg {
+        position: absolute; left: -536px; top: -43px;
+        transform: none; width: 1364px; height: 767px; object-fit: cover;
+      }
+      .news-grunge { position: absolute; top: -360px; left: -112px; }
+      .news-content {
+        position: absolute; top: 320px; left: 0;
+        transform: none; width: 279px;
+      }
+      .news-h2  { font-size: 26px; line-height: 1.2; }
+      .news-sub-p { font-size: 14px; line-height: 1.5; }
+      .news-form { flex-direction: column; align-items: stretch; gap: 8px; }
+      .news-input-wrap { width: 100%; }
+      .news-form .btn-blood-sm { width: 100%; justify-content: center; }
+
+      /* ── FOOTER ── */
+      .s-footer { padding-top: 48px; }
+      .footer-platforms { flex-wrap: wrap; gap: 20px; justify-content: center; }
+      .footer-community { width: 100%; max-width: 327px; }
+      .social-row { flex-wrap: wrap; justify-content: center; }
+      .footer-legal-block { width: 100%; }
+      .footer-links-row {
+        flex-direction: column; align-items: center;
+        gap: 16px; padding: 0 24px;
+      }
+      .footer-links {
+        flex-direction: column; align-items: center;
+        gap: 16px; width: 100%;
+      }
+      .footer-links a { justify-content: center; }
+      .footer-beh { margin: 0 auto; display: block; }
+      .footer-copy { text-align: center; padding: 0 24px; }
+
+      /* wordmark: min(100vw, 1440px) na regra base já cobre mobile */
+    }
+
+    /* ── TELAS LARGAS (> 1440px) ─────────────── */
+    /* Centra conteúdo em monitores widescreen sem criar bordas */
+    @media (min-width: 1441px) {
+      .navbar {
+        padding: 0 max(112px, calc((100vw - 1216px) / 2));
+      }
+      .s-noticias {
+        padding: 80px max(112px, calc((100vw - 1216px) / 2)) 108px;
+      }
+      .s-footer .footer-wrap {
+        padding-left:  max(112px, calc((100vw - 1223px) / 2));
+        padding-right: max(112px, calc((100vw - 1223px) / 2));
+      }
+      .franq-eyebrow { left: max(112px, calc((100vw - 1216px) / 2)); }
+      .franq-layout  {
+        left: max(112px, calc((100vw - 1216px) / 2));
+        width: min(1216px, calc(100vw - 2 * max(112px, calc((100vw - 1216px) / 2))));
+      }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     NAVBAR
+═══════════════════════════════════════════ -->
+<nav class="navbar">
+  <div class="nav-logo">
+    <img class="logo-beh"
+         src="assets/img/beh-logo.svg"
+         alt="Behaviour Interactive">
+    <div class="logo-vsep"></div>
+    <div class="logo-dbd">
+      <img class="text"
+           src="assets/img/nav-logo-text.svg"
+           alt="Dead by Daylight">
+      <img class="hash"
+           src="assets/img/nav-logo-skull.svg"
+           alt="">
+    </div>
+  </div>
+
+  <div class="nav-links">
+    <a href="#" class="nav-link-arr">JOGO
+      <svg width="10" height="6" viewBox="0 0 10 6" fill="none" aria-hidden="true"><path d="M1 1L5 5L9 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </a>
+    <a href="#">PERSONAGENS</a>
+    <a href="#">NOTÍCIAS</a>
+    <a href="#">COMUNIDADE</a>
+    <a href="#">LOJA</a>
+    <a href="#">SUPORTE</a>
+  </div>
+
+  <div class="nav-actions">
+    <div class="nav-icons">
+      <button class="icon-btn">
+        <img src="assets/img/icon-search.svg" alt="Buscar">
+      </button>
+      <div class="icon-vsep"></div>
+      <img class="globe-icon"
+           src="assets/img/icon-globe.svg"
+           alt="Idioma">
+    </div>
+    <a href="#" class="btn-nav"><span>JOGUE AGORA</span></a>
+  </div>
+
+  <!-- Hamburger — visível apenas no mobile -->
+  <button class="nav-hamburger" aria-label="Menu">
+    <svg width="24" height="18" viewBox="0 0 24 18" fill="none" aria-hidden="true">
+      <rect width="24" height="2" rx="1" fill="white"/>
+      <rect y="8" width="24" height="2" rx="1" fill="white"/>
+      <rect y="16" width="24" height="2" rx="1" fill="white"/>
+    </svg>
+  </button>
+</nav>
+
+
+<!-- ═══════════════════════════════════════════
+     HERO
+═══════════════════════════════════════════ -->
+<section class="hero">
+  <video class="hero-bg" autoplay muted loop playsinline>
+    <source src="home-video.mp4" type="video/mp4">
+  </video>
+  <!-- BG exclusivo mobile -->
+  <img class="hero-bg-mobile"
+       src="assets/img/sobre-banner.png"
+       alt="">
+  <div class="hero-ov1"></div>
+  <div class="hero-ov2"></div>
+
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-hgroup">
+        <div class="hero-hinner">
+          <p class="hero-eyebrow">MAIS DE 60 MILHÕES DE JOGADORES</p>
+          <h1 class="hero-h1">CAÇAR OU SOBREVIVER.<br>ESCOLHA O SEU LADO.</h1>
+        </div>
+        <p class="hero-sub">
+          O horror multiplayer mais intenso do mundo.<br>
+          O único jogo em que as maiores franquias do terror se chocam.
+        </p>
+      </div>
+      <div class="hero-ctas">
+        <a href="#" class="btn-blood">
+          <img class="bicon"
+               src="assets/img/symbol-dbd.svg"
+               alt="">
+          <span class="btext">COMPRE O JOGO</span>
+        </a>
+        <a href="#" class="btn-outline">
+          <span>EXPLORE AS MECÂNICAS</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Plataformas desktop -->
+    <div class="hero-platforms">
+      <img src="assets/img/platform-steam.svg"
+           alt="Steam" style="height:29.04px;width:93.63px;object-fit:contain;">
+      <img src="assets/img/platform-egs.svg"
+           alt="Epic Games Store" style="height:27.22px;width:76.12px;object-fit:contain;">
+      <img src="assets/img/platform-get.svg"
+           alt="Get" style="height:21.78px;width:66.24px;object-fit:contain;">
+      <img src="assets/img/platform-ps.svg"
+           alt="PS5 | PS4" style="height:26.09px;width:145.19px;object-fit:contain;">
+      <img src="assets/img/platform-xbox.svg"
+           alt="Xbox" style="height:28.36px;width:115.70px;object-fit:contain;">
+      <img src="assets/img/platform-switch.svg"
+           alt="Nintendo Switch" style="height:36.30px;width:36.30px;object-fit:contain;">
+    </div>
+
+    <!-- Plataformas mobile (ícones reduzidos) -->
+    <div class="hero-platforms-mobile">
+      <img src="assets/img/platform-steam.svg"
+           alt="Steam" style="height:22px;width:71px;object-fit:contain;">
+      <img src="assets/img/platform-egs.svg"
+           alt="Epic Games Store" style="height:20px;width:56px;object-fit:contain;">
+      <img src="assets/img/platform-get.svg"
+           alt="Get" style="height:16px;width:50px;object-fit:contain;">
+      <img src="assets/img/platform-ps.svg"
+           alt="PS5 | PS4" style="height:20px;width:110px;object-fit:contain;">
+      <img src="assets/img/platform-xbox.svg"
+           alt="Xbox" style="height:21px;width:88px;object-fit:contain;">
+      <img src="assets/img/platform-switch.svg"
+           alt="Nintendo Switch" style="height:27px;width:27px;object-fit:contain;">
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     NOTICIAS — Em Destaque
+═══════════════════════════════════════════ -->
+<section class="s-noticias">
+  <div class="s-header">
+    <div class="s-title-block">
+      <div class="eyebrow">
+        <img src="assets/img/symbol-dbd.svg" alt="">
+        <span class="eyebrow-text blood">NOTÍCIAS</span>
+      </div>
+      <h2 class="s-h2">EM DESTAQUE</h2>
+    </div>
+    <a href="#" class="link-btn">
+      <span>IR PARA A PÁGINA DE NOTÍCIAS</span>
+      <img src="assets/img/icon-arrow-ext.svg" alt="">
+    </a>
+  </div>
+
+  <div class="news-grid">
+    <!-- Card 1 -->
+    <article class="news-card">
+      <img class="thumb"
+           src="assets/img/news-thumb-1.png"
+           alt="Update Creator Program">
+      <div class="news-body">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="news-meta">
+            <span class="news-cat">ATUALIZAÇÕES&nbsp; DO JOGO</span>
+            <div class="news-sep"></div>
+            <span class="news-date">28 MAI 2026</span>
+          </div>
+          <h3 class="news-title">Patch 8.2.0 — Balanceamento e correções de bugs</h3>
+        </div>
+        <p class="news-desc">A nova atualização traz ajustes de balanceamento para 6 assassinos e corrige bugs críticos reportados pela comunidade.</p>
+      </div>
+    </article>
+
+    <!-- Card 2 -->
+    <article class="news-card">
+      <img class="thumb"
+           src="assets/img/news-thumb-2.png"
+           alt="Shadows of the Past">
+      <div class="news-body">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="news-meta">
+            <span class="news-cat">CAPÍTULO INÉDITO</span>
+            <div class="news-sep"></div>
+            <span class="news-date">15 MAI 2026</span>
+          </div>
+          <h3 class="news-title">Novo Capítulo: Shadows of the Past — já disponível</h3>
+        </div>
+        <p class="news-desc">O mais novo capítulo chegou com um assassino inédito, sobrevivente original e um novo mapa sombrio inspirado no folclore europeu.</p>
+      </div>
+    </article>
+
+    <!-- Card 3 -->
+    <article class="news-card">
+      <img class="thumb"
+           src="assets/img/news-thumb-3.png"
+           alt="10° Aniversário DBD">
+      <div class="news-body">
+        <div style="display:flex;flex-direction:column;gap:12px;">
+          <div class="news-meta">
+            <span class="news-cat">EVENTOS</span>
+            <div class="news-sep"></div>
+            <span class="news-date">01 MAI 2026</span>
+          </div>
+          <h3 class="news-title">10º Aniversário DBD — recompensas exclusivas</h3>
+        </div>
+        <p class="news-desc">Celebre uma década de terror com cosméticos exclusivos, missões especiais e um modo de jogo limitado disponível até 30 de junho.</p>
+      </div>
+    </article>
+  </div>
+
+  <!-- Link no rodapé — visível apenas no mobile -->
+  <a href="#" class="link-btn-m">
+    <span>IR PARA A PÁGINA DE NOTÍCIAS</span>
+    <img src="assets/img/icon-arrow-ext.svg" alt="">
+  </a>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FRANQUIAS — Ícones do Terror
+═══════════════════════════════════════════ -->
+<section class="s-franquias">
+  <video class="franq-bg" id="franqBgA"
+         autoplay muted loop playsinline
+         style="object-position:41% center">
+    <source src="jason-video.mp4" type="video/mp4">
+  </video>
+  <video class="franq-bg franq-bg--hidden" id="franqBgB"
+         muted loop playsinline>
+  </video>
+  <div class="franq-ov-l"></div>
+  <div class="franq-ov-t"></div>
+  <div class="franq-ov-b"></div>
+
+  <div class="franq-eyebrow">
+    <div class="eyebrow">
+      <img src="assets/img/symbol-dbd.svg" alt="">
+      <span class="eyebrow-text bone">ÍCONES DO TERROR - DLCS EXCLUSIVAS</span>
+    </div>
+  </div>
+
+  <div class="franq-layout">
+
+    <!-- LEFT: DLC cards -->
+    <div class="franq-cards" id="franqCards">
+
+      <!-- Jason (active, fi=0) -->
+      <div class="dlc-a" data-fi="0">
+        <img class="bg"
+             src="assets/img/card-bg-jason.png"
+             alt="">
+        <div class="grad"></div>
+        <div class="ov"></div>
+        <div class="bar"></div>
+        <div class="logos">
+          <div style="display:flex;align-items:center;gap:10.16px;">
+            <div class="mini-dbd" style="width:143px;height:37.38px;">
+              <img class="t"
+                   src="assets/img/card-text-jason.svg"
+                   alt="" style="top:.95px;width:97.24px;height:32.28px;">
+              <img class="h"
+                   src="assets/img/card-skull-jason.svg"
+                   alt="" style="width:49.36px;height:37.71px;">
+            </div>
+            <div style="width:.85px;height:45.7px;background:var(--bone);flex-shrink:0;"></div>
+            <img src="assets/img/brand-jason-sm.svg"
+                 alt="Jason" style="width:96.47px;height:50.35px;object-fit:contain;">
+          </div>
+        </div>
+      </div>
+
+      <!-- Stranger Things (dim, fi=1) -->
+      <div class="dlc-d" data-fi="1">
+        <img class="bg"
+             src="assets/img/card-bg-st.png"
+             alt="">
+        <div class="grad"></div>
+        <div class="ov"></div>
+        <div class="bar"></div>
+        <div class="logos">
+          <div style="display:flex;align-items:center;gap:8.09px;">
+            <div class="mini-dbd" style="width:113.98px;height:29.79px;">
+              <img class="t"
+                   src="assets/img/card-text-st.svg"
+                   alt="" style="top:.6px;width:77.5px;height:25.73px;">
+              <img class="h"
+                   src="assets/img/card-skull-st.svg"
+                   alt="" style="width:39.34px;height:30.05px;">
+            </div>
+            <div style="width:.67px;height:36.42px;background:var(--bone);flex-shrink:0;"></div>
+            <img src="assets/img/brand-st-sm.svg"
+                 alt="Stranger Things" style="width:101.16px;height:35.41px;object-fit:contain;">
+          </div>
+        </div>
+      </div>
+
+      <!-- Resident Evil (dim, fi=2) -->
+      <div class="dlc-d" data-fi="2">
+        <img class="bg"
+             src="assets/img/card-bg-re.png"
+             alt="">
+        <div class="grad"></div>
+        <div class="ov"></div>
+        <div class="bar"></div>
+        <div class="logos">
+          <div style="display:flex;align-items:center;gap:6.61px;">
+            <div class="mini-dbd" style="width:93.13px;height:24.34px;">
+              <img class="t"
+                   src="assets/img/card-text-re.svg"
+                   alt="" style="top:.4px;width:63.33px;height:21.02px;">
+              <img class="h"
+                   src="assets/img/card-skull-re.svg"
+                   alt="" style="width:32.14px;height:24.55px;">
+            </div>
+            <div style="width:.55px;height:29.76px;background:var(--bone);flex-shrink:0;"></div>
+            <img src="assets/img/brand-re-sm.svg"
+                 alt="Resident Evil" style="width:125.09px;height:27px;object-fit:contain;">
+          </div>
+        </div>
+      </div>
+
+      <!-- Ghost Face (dim, fi=3) -->
+      <div class="dlc-d" data-fi="3">
+        <img class="bg"
+             src="assets/img/card-bg-gf.png"
+             alt="">
+        <div class="grad"></div>
+        <div class="ov"></div>
+        <div class="bar"></div>
+        <div class="logos">
+          <div style="display:flex;align-items:center;gap:7.65px;">
+            <div class="mini-dbd" style="width:107.71px;height:28.15px;">
+              <img class="t"
+                   src="assets/img/card-text-gf.svg"
+                   alt="" style="top:.54px;width:73.24px;height:24.31px;">
+              <img class="h"
+                   src="assets/img/card-skull-gf.svg"
+                   alt="" style="width:37.17px;height:28.4px;">
+            </div>
+            <div style="width:.64px;height:34.42px;background:var(--bone);flex-shrink:0;"></div>
+            <img src="assets/img/brand-gf-sm.svg"
+                 alt="Ghost Face" style="width:108.23px;height:40.15px;object-fit:contain;">
+          </div>
+        </div>
+      </div>
+
+      <!-- Chucky (dim, fi=4) -->
+      <div class="dlc-d" data-fi="4">
+        <img class="bg"
+             src="assets/img/card-bg-chucky.png"
+             alt="">
+        <div class="grad"></div>
+        <div class="ov"></div>
+        <div class="bar"></div>
+        <div class="logos">
+          <div style="display:flex;align-items:center;gap:7.06px;">
+            <div class="mini-dbd" style="width:99.39px;height:25.98px;">
+              <img class="t"
+                   src="assets/img/card-text-chucky.svg"
+                   alt="" style="top:.46px;width:67.58px;height:22.43px;">
+              <img class="h"
+                   src="assets/img/card-skull-chucky.svg"
+                   alt="" style="width:34.3px;height:26.2px;">
+            </div>
+            <div style="width:.59px;height:31.76px;background:var(--bone);flex-shrink:0;"></div>
+            <img src="assets/img/brand-chucky-sm.svg"
+                 alt="Chucky" style="width:117.91px;height:33.82px;object-fit:contain;">
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end franq-cards -->
+
+    <!-- RIGHT: Info -->
+    <div class="franq-right" id="franqRight">
+      <div class="franq-info">
+        <div class="franq-logos">
+          <div class="franq-dbd">
+            <img class="t"
+                 src="assets/img/logo-text.svg"
+                 alt="">
+            <img class="h"
+                 src="assets/img/logo-skull.svg"
+                 alt="">
+          </div>
+          <div class="franq-vsep"></div>
+          <img class="franq-brand" id="franqBrandImg"
+               src="assets/img/brand-jason-lg.svg"
+               alt="Jason" style="width:228px;height:119px;">
+        </div>
+        <div class="franq-title">
+          <span class="main" id="franqTitleMain">Mal Onipresente:</span>
+          <span class="sub"  id="franqTitleSub">Jason como Assassino</span>
+        </div>
+      </div>
+      <a href="#" class="btn-blood">
+        <img class="bicon"
+             src="assets/img/symbol-dbd.svg"
+             alt="">
+        <span class="btext">EXPLORAR A DLC EXCLUSIVA</span>
+      </a>
+    </div>
+
+  </div><!-- end franq-layout -->
+
+  <!-- ── MOBILE FRANQUIAS (oculto no desktop) ── -->
+  <div class="franq-mobile">
+
+    <!-- Eyebrow centralizado -->
+    <div class="franq-m-eyebrow">
+      <div class="eyebrow">
+        <img src="assets/img/symbol-dbd.svg" alt="">
+        <span class="eyebrow-text bone">ÍCONES DO TERROR - DLCS EXCLUSIVAS</span>
+      </div>
+    </div>
+
+    <!-- Info block: logos + título + botão -->
+    <div class="franq-m-info">
+      <div class="franq-m-logos">
+        <!-- DbD logo mobile -->
+        <div class="franq-m-dbd">
+          <img class="t"
+               src="assets/img/logo-text.svg"
+               alt="Dead by Daylight">
+          <img class="h"
+               src="assets/img/logo-skull.svg"
+               alt="">
+        </div>
+        <div class="franq-m-vsep"></div>
+        <img class="franq-m-brand"
+             src="assets/img/brand-jason-lg.svg"
+             alt="Jason">
+      </div>
+      <div class="franq-m-title">
+        <span class="main">Mal Onipresente:</span>
+        <span class="sub">Jason como Assassino</span>
+      </div>
+      <a href="#" class="btn-blood">
+        <img class="bicon"
+             src="assets/img/symbol-dbd.svg"
+             alt="">
+        <span class="btext">EXPLORAR A DLC EXCLUSIVA</span>
+      </a>
+    </div>
+
+    <!-- Cards — linha horizontal (overflow oculto no nível da seção) -->
+    <div class="franq-m-cards">
+
+      <!-- Jason (active) -->
+      <div class="dlc-ma">
+        <img class="bg"
+             src="assets/img/card-bg-jason.png"
+             alt="">
+        <div class="grad"></div>
+        <div class="bar"></div>
+        <div class="logos">
+          <div class="mini-dbd" style="width:99px;height:25.87px;">
+            <img class="t"
+                 src="assets/img/card-text-jason.svg"
+                 alt="" style="top:.66px;width:67.3px;height:22.33px;">
+            <img class="h"
+                 src="assets/img/card-skull-jason.svg"
+                 alt="" style="width:34.17px;height:26.1px;">
+          </div>
+          <div style="width:.59px;height:31.6px;background:var(--bone);flex-shrink:0;"></div>
+          <img src="assets/img/brand-jason-sm.svg"
+               alt="Jason" style="width:66.76px;height:34.83px;object-fit:contain;">
+        </div>
+      </div>
+
+      <!-- Stranger Things (dim) -->
+      <div class="dlc-md">
+        <img class="bg"
+             src="assets/img/card-bg-st.png"
+             alt="">
+        <div class="ov"></div>
+        <div class="logos">
+          <div style="display:flex;align-items:center;gap:5.6px;">
+            <div class="mini-dbd" style="width:78.88px;height:20.62px;">
+              <img class="t"
+                   src="assets/img/card-text-st.svg"
+                   alt="" style="top:.42px;width:53.64px;height:17.81px;">
+              <img class="h"
+                   src="assets/img/card-skull-st.svg"
+                   alt="" style="width:27.23px;height:20.8px;">
+            </div>
+            <div style="width:.46px;height:25.21px;background:var(--bone);flex-shrink:0;"></div>
+            <img src="assets/img/brand-st-sm.svg"
+                 alt="Stranger Things" style="width:70.01px;height:24.51px;object-fit:contain;">
+          </div>
+        </div>
+      </div>
+
+      <!-- Resident Evil (dim) -->
+      <div class="dlc-md">
+        <img class="bg"
+             src="assets/img/card-bg-re.png"
+             alt="">
+        <div class="ov"></div>
+        <div class="logos">
+          <div style="display:flex;align-items:center;gap:4.57px;">
+            <div class="mini-dbd" style="width:64.45px;height:16.84px;">
+              <img class="t"
+                   src="assets/img/card-text-re.svg"
+                   alt="" style="top:.28px;width:43.83px;height:14.54px;">
+              <img class="h"
+                   src="assets/img/card-skull-re.svg"
+                   alt="" style="width:22.24px;height:16.99px;">
+            </div>
+            <div style="width:.38px;height:20.6px;background:var(--bone);flex-shrink:0;"></div>
+            <img src="assets/img/brand-re-sm.svg"
+                 alt="Resident Evil" style="width:86.59px;height:18.69px;object-fit:contain;">
+          </div>
+        </div>
+      </div>
+
+      <!-- Ghost Face (dim) -->
+      <div class="dlc-md">
+        <img class="bg"
+             src="assets/img/card-bg-gf.png"
+             alt="">
+        <div class="ov"></div>
+        <div class="logos">
+          <div style="display:flex;align-items:center;gap:5.3px;">
+            <div class="mini-dbd" style="width:74.55px;height:19.48px;">
+              <img class="t"
+                   src="assets/img/card-text-gf.svg"
+                   alt="" style="top:.37px;width:50.69px;height:16.83px;">
+              <img class="h"
+                   src="assets/img/card-skull-gf.svg"
+                   alt="" style="width:25.73px;height:19.66px;">
+            </div>
+            <div style="width:.44px;height:23.82px;background:var(--bone);flex-shrink:0;"></div>
+            <img src="assets/img/brand-gf-sm.svg"
+                 alt="Ghost Face" style="width:74.9px;height:27.79px;object-fit:contain;">
+          </div>
+        </div>
+      </div>
+
+      <!-- Chucky (dim) -->
+      <div class="dlc-md">
+        <img class="bg"
+             src="assets/img/card-bg-chucky.png"
+             alt="">
+        <div class="ov"></div>
+        <div class="logos">
+          <div style="display:flex;align-items:center;gap:4.89px;">
+            <div class="mini-dbd" style="width:68.8px;height:17.98px;">
+              <img class="t"
+                   src="assets/img/card-text-chucky.svg"
+                   alt="" style="top:.32px;width:46.78px;height:15.52px;">
+              <img class="h"
+                   src="assets/img/card-skull-chucky.svg"
+                   alt="" style="width:23.74px;height:18.14px;">
+            </div>
+            <div style="width:.41px;height:21.99px;background:var(--bone);flex-shrink:0;"></div>
+            <img src="assets/img/brand-chucky-sm.svg"
+                 alt="Chucky" style="width:81.61px;height:23.41px;object-fit:contain;">
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end franq-m-cards -->
+  </div><!-- end franq-mobile -->
+
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     LADO — Escolha o Seu Lado
+═══════════════════════════════════════════ -->
+<section class="s-lado">
+  <!-- Background exclusivo mobile -->
+  <img class="lado-bg-mobile"
+       src="assets/img/sobre-banner.png"
+       alt="">
+
+  <!-- Backgrounds desktop (stacked) -->
+  <img class="lado-bg"
+       src="assets/img/sobre-banner.png"
+       alt="" style="z-index:0;">
+
+  <div class="lado-ov-top" style="z-index:3;"></div>
+  <div class="lado-ov-bot"  style="z-index:4;"></div>
+
+  <!-- Top: heading -->
+  <div class="lado-top" style="z-index:5;">
+    <div class="lado-eyebrow">
+      <img style="width:20px;height:15.23px;object-fit:contain;"
+           src="assets/img/symbol-dbd.svg"
+           alt="">
+      <span class="eyebrow-text gray">SOBRE O JOGO</span>
+    </div>
+    <div class="lado-h2">
+      <p class="red">UM ASSASSINO.</p>
+      <p>QUATRO SOBREVIVENTES.</p>
+      <p>NENHUMA SAÍDA.</p>
+    </div>
+    <p class="lado-sub">
+      Um jogo de horror assimétrico onde um assassino caça quatro sobreviventes.<br>
+      <strong>Conserte os geradores. Abra as portas. Fuja — ou seja sacrificado pela Entidade.</strong>
+    </p>
+  </div>
+
+  <!-- Bottom: CTAs -->
+  <div class="lado-bottom" style="z-index:5;">
+    <h3 class="lado-choose">ESCOLHA O SEU LADO</h3>
+    <div class="lado-ctas">
+      <a href="#" class="btn-outline">
+        <img class="bicon"
+             src="assets/img/symbol-dbd.svg"
+             alt="">
+        <span class="btext">FUGIR COM OS SOBREVIVENTES</span>
+      </a>
+      <a href="#" class="btn-blood">
+        <img class="bicon"
+             src="assets/img/symbol-dbd.svg"
+             alt="">
+        <span class="btext">CAÇAR COM OS ASSASSINOS</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     NEWSLETTER
+═══════════════════════════════════════════ -->
+<section class="s-newsletter">
+  <div class="news-inner">
+    <video class="news-bg" autoplay muted loop playsinline>
+      <source src="fogueira.mp4" type="video/mp4">
+    </video>
+    <img class="news-grunge"
+         src="assets/img/news-grunge.png"
+         alt="">
+    <div class="news-ov"></div>
+
+    <div class="news-content">
+      <div class="news-tblock">
+        <div class="news-hwrap">
+          <div class="eyebrow">
+            <img src="assets/img/symbol-dbd.svg" alt="">
+            <span class="eyebrow-text bone">NEWSLETTER</span>
+          </div>
+          <h2 class="news-h2">
+            FIQUE POR DENTRO DO<br>
+            QUE ACONTECE NA NÉVOA
+          </h2>
+        </div>
+        <p class="news-sub-p">
+          Receba todas as novidades, atualizações, ofertas e mais<br>
+          de Dead by Daylight diretamente na sua caixa de entrada.
+        </p>
+      </div>
+      <div class="news-form">
+        <div class="news-input-wrap">
+          <label class="news-label">E-mail</label>
+          <input type="email" class="news-input" placeholder="Insira o seu e-mail">
+        </div>
+        <a href="#" class="btn-blood-sm">
+          <img class="bicon"
+               src="assets/img/symbol-dbd.svg"
+               alt="">
+          <span class="btext">INSCREVER-SE</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════
+     FOOTER
+═══════════════════════════════════════════ -->
+<footer class="s-footer">
+  <div class="footer-wrap">
+
+    <div class="footer-top-block">
+      <!-- Compre já -->
+      <div class="footer-buy">
+        <h3 class="footer-h">COMPRE JÁ</h3>
+        <div class="footer-platforms">
+          <img src="assets/img/footer-steam.svg"
+               alt="Steam" style="height:35.63px;width:114.89px;object-fit:contain;">
+          <img src="assets/img/footer-egs.svg"
+               alt="Epic Games" style="height:44.54px;width:32.54px;object-fit:contain;">
+          <img src="assets/img/footer-get.svg"
+               alt="Get" style="height:26.73px;width:81.29px;object-fit:contain;">
+          <img src="assets/img/footer-ps.svg"
+               alt="PS5 | PS4" style="height:31px;width:177px;object-fit:contain;">
+          <img src="assets/img/footer-xbox.svg"
+               alt="Xbox" style="height:36px;width:143px;object-fit:contain;">
+          <img src="assets/img/footer-switch.svg"
+               alt="Nintendo Switch" style="height:44.54px;width:44.54px;object-fit:contain;">
+        </div>
+      </div>
+
+      <div class="footer-sep"></div>
+
+      <!-- Community -->
+      <div class="footer-community">
+        <h3 class="footer-h">JUNTE-SE À COMUNIDADE DE DEAD BY DAYLIGHT</h3>
+        <div class="social-row">
+          <a href="#" class="social-btn" aria-label="YouTube">
+            <img class="s-circle" src="assets/img/social-yt-bg.svg" alt="">
+            <img class="s-icon" src="assets/img/social-yt-icon.svg" alt="YouTube">
+          </a>
+          <a href="#" class="social-btn" aria-label="Facebook">
+            <img class="s-circle" src="assets/img/social-fb-bg.svg" alt="">
+            <img class="s-icon" src="assets/img/social-fb-icon.svg" alt="Facebook">
+          </a>
+          <a href="#" class="social-btn" aria-label="X / Twitter">
+            <img class="s-circle" src="assets/img/social-x-bg.svg" alt="">
+            <img class="s-icon" src="assets/img/social-x-icon.svg" alt="X / Twitter">
+          </a>
+          <a href="#" class="social-btn" aria-label="Twitch">
+            <img class="s-circle" src="assets/img/social-twitch-bg.svg" alt="">
+            <img class="s-icon" src="assets/img/social-twitch-icon.svg" alt="Twitch">
+          </a>
+          <a href="#" class="social-btn" aria-label="Instagram">
+            <img class="s-circle" src="assets/img/social-ig-bg.svg" alt="">
+            <img class="s-icon" src="assets/img/social-ig-icon.svg" alt="Instagram">
+          </a>
+        </div>
+        <img class="esrb"
+             src="assets/img/esrb.png"
+             alt="ESRB Mature 17+">
+      </div>
+    </div><!-- end footer-top-block -->
+
+    <div class="footer-sep2"></div>
+
+    <!-- Legal + wordmark -->
+    <div class="footer-bottom">
+      <div class="footer-legal-block">
+        <div class="footer-links-row">
+          <div class="footer-links">
+            <a href="#">Licença</a>
+            <a href="#">Sitemap</a>
+            <a href="#">Politica de privacidade
+              <img class="ext" src="assets/img/icon-arrow-ext.svg" alt="">
+            </a>
+            <a href="#">Termos de uso
+              <img class="ext" src="assets/img/icon-arrow-ext.svg" alt="">
+            </a>
+            <a href="#">Imprensa
+              <img class="ext" src="assets/img/icon-arrow-ext.svg" alt="">
+            </a>
+            <a href="#">Regras do concurso</a>
+            <a href="#">Aviso de epilepsia
+              <img class="ext" src="assets/img/icon-arrow-ext.svg" alt="">
+            </a>
+          </div>
+          <img class="footer-beh"
+               src="assets/img/beh-footer.svg"
+               alt="Behaviour Interactive">
+        </div>
+        <p class="footer-copy">
+          © 2015-2026 and BEHAVIOUR, DEAD BY DAYLIGHT and other related trademarks and logos
+          belong to Behaviour Interactive Inc. All rights reserved.
+        </p>
+      </div>
+
+    </div><!-- end footer-bottom -->
+
+  </div><!-- end footer-wrap -->
+
+  <!-- Giant wordmark — full-bleed, fora do container com padding -->
+  <div class="wordmark">
+    <img class="wm-skull"
+         src="assets/img/wm-skull.svg"
+         alt="">
+    <img class="wm-dead"
+         src="assets/img/wm-dead.svg"
+         alt="">
+    <img class="wm-by"
+         src="assets/img/wm-by.svg"
+         alt="">
+    <img class="wm-day"
+         src="assets/img/wm-day.svg"
+         alt="">
+  </div>
+</footer>
+
+
+<!-- ═══════════════════════════════════════════
+     FRANQUIAS CAROUSEL
+═══════════════════════════════════════════ -->
+<script>
+(function () {
+  // Dados de cada franquia: bg da seção, logo direito, dimensões, textos (conforme Figma)
+  const FRANCHISES = [
+    {
+      name:      'Jason',
+      bgVideo:   'jason-video.mp4',
+      bgPos:     '41% center',
+      brandSrc:  'assets/img/brand-jason-lg.svg',
+      brandW:    '228px', brandH: '119px',
+      titleMain: 'Mal Onipresente:',
+      titleSub:  'Jason como Assassino'
+    },
+    {
+      name:      'Stranger Things',
+      bgVideo:   'st-video.mp4',
+      bgPos:     '43% center',
+      brandSrc:  'assets/img/brand-st-lg.svg',
+      brandW:    '300px', brandH: '105px',
+      titleMain: 'poder e crueldade:',
+      titleSub:  'vecna, dustin henderson e eleven'
+    },
+    {
+      name:      'Resident Evil',
+      bgVideo:   'resident-evil-video.mp4',
+      bgPos:     '42% center',
+      brandSrc:  'assets/img/brand-re-lg.svg',
+      brandW:    '371px', brandH: '80px',
+      titleMain: 'o mal implacável:',
+      titleSub:  'nemesis, leon s. kennedy e jill valentine'
+    },
+    {
+      name:      'Ghost Face',
+      bgVideo:   'ghostface-video.mp4',
+      bgPos:     '67% center',
+      brandSrc:  'assets/img/brand-gf-lg.svg',
+      brandW:    '278px', brandH: '103px',
+      titleMain: 'oculto pela mortalha:',
+      titleSub:  'ghostface como assassino'
+    },
+    {
+      name:      'Chucky',
+      bgVideo:   'chucky-video.mp4',
+      bgPos:     '36% center',
+      brandSrc:  'assets/img/brand-chucky-lg.svg',
+      brandW:    '328px', brandH: '94px',
+      titleMain: 'seu novo melhor amigo:',
+      titleSub:  'chucky como assassino'
+    }
+  ];
+
+  let activeIndex = 0;
+  let activeBgLayer = 'A'; // 'A' or 'B' — which layer is currently visible
+  let timer = null;
+
+  function switchTo(nextIndex) {
+    if (nextIndex === activeIndex) return;
+
+    const cards      = document.querySelectorAll('#franqCards [data-fi]');
+    const franqRight = document.getElementById('franqRight');
+    const brandImg   = document.getElementById('franqBrandImg');
+    const titleMain  = document.getElementById('franqTitleMain');
+    const titleSub   = document.getElementById('franqTitleSub');
+    const bgA        = document.getElementById('franqBgA');
+    const bgB        = document.getElementById('franqBgB');
+
+    if (!cards.length || !franqRight) return;
+
+    const f = FRANCHISES[nextIndex];
+
+    // 1. Swap card classes
+    cards.forEach(function (card) {
+      const fi = parseInt(card.dataset.fi, 10);
+      if (fi === activeIndex) card.classList.replace('dlc-a', 'dlc-d');
+      else if (fi === nextIndex) card.classList.replace('dlc-d', 'dlc-a');
+    });
+
+    // 2. Crossfade video backgrounds: load new video into hidden layer, then swap
+    const incoming = activeBgLayer === 'A' ? bgB : bgA;
+    const outgoing = activeBgLayer === 'A' ? bgA : bgB;
+    const nextLayer = activeBgLayer === 'A' ? 'B' : 'A';
+
+    incoming.src = f.bgVideo;
+    incoming.style.objectPosition = f.bgPos;
+    incoming.load();
+    incoming.play().catch(function () {});
+
+    var didCrossfade = false;
+    function doCrossfade() {
+      if (didCrossfade) return;
+      didCrossfade = true;
+      incoming.classList.remove('franq-bg--hidden');
+      outgoing.classList.add('franq-bg--hidden');
+      activeBgLayer = nextLayer;
+    }
+    incoming.addEventListener('canplay', doCrossfade, { once: true });
+    setTimeout(doCrossfade, 250); // fallback se canplay demorar
+
+    // 3. Fade right column content, then update texts
+    franqRight.classList.add('fading');
+    setTimeout(function () {
+      brandImg.src          = f.brandSrc;
+      brandImg.style.width  = f.brandW;
+      brandImg.style.height = f.brandH;
+      brandImg.alt          = f.name;
+      titleMain.textContent = f.titleMain;
+      titleSub.textContent  = f.titleSub;
+      franqRight.classList.remove('fading');
+    }, 300);
+
+    activeIndex = nextIndex;
+  }
+
+  function advance() {
+    switchTo((activeIndex + 1) % FRANCHISES.length);
+  }
+
+  function startTimer() {
+    if (timer) clearInterval(timer);
+    timer = setInterval(advance, 6000);
+  }
+
+  // Init: preload all bg images + bind clicks + start auto-advance
+  function init() {
+    // Pré-buffer todos os vídeos de franquia para crossfade suave
+    FRANCHISES.forEach(function (f, i) {
+      if (i === 0) return; // bgA já está carregado no HTML
+      var v = document.createElement('video');
+      v.preload = 'auto';
+      v.src = f.bgVideo;
+    });
+
+    var cards = document.querySelectorAll('#franqCards [data-fi]');
+    cards.forEach(function (card) {
+      card.style.cursor = 'pointer';
+      card.addEventListener('click', function () {
+        var fi = parseInt(card.dataset.fi, 10);
+        if (fi !== activeIndex) {
+          switchTo(fi);
+          startTimer(); // reset interval after manual click
+        }
+      });
+    });
+    startTimer();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+})();
+</script>
+
+</body>
+</html>
